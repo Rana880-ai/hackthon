@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptian Brands Platform - Discover Egyptian Products</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        :root {
+            --primary-color: #198754;
+            --primary-dark: #146c43;
+            --secondary-color: #6c757d;
+        }
+
+        /* Hero Section Enhanced */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('assets/images/pattern.png') repeat;
+            opacity: 0.1;
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: 60px 0;
+            margin-top: -30px;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            position: relative;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(25,135,84,0.15);
+        }
+        
+        .category-card .card-body {
+            padding: 25px 15px;
+        }
+        
+        .category-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover i {
+            transform: scale(1.2);
+        }
+        
+        .category-card .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .category-card .card-text {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Brand Cards */
+        .brand-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            position: relative;
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(25,135,84,0.15);
+        }
+        
+        .brand-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 25px auto 15px;
+            border: 3px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .brand-card:hover .brand-logo {
+            transform: scale(1.1);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .verified-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        /* Product Cards */
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(25,135,84,0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .badge-made-in-egypt {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .badge-hot {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #dc3545, #b02a37);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .view-count {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+        
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        .section-header p {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+            margin: 60px 0;
+            border-radius: 30px;
+        }
+        
+        .cta-section h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Newsletter */
+        .newsletter-section {
+            background: var(--primary-color);
+            padding: 60px 0;
+            color: white;
+            border-radius: 30px;
+            margin: 60px 0;
+        }
+        
+        .newsletter-form .input-group {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            border-radius: 30px 0 0 30px;
+            border: none;
+            padding: 15px 25px;
+        }
+        
+        .newsletter-form button {
+            border-radius: 0 30px 30px 0;
+            padding: 15px 30px;
+            background: #333;
+            border: none;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .newsletter-form button:hover {
+            background: #000;
+        }
+        
+        /* Loading Spinner */
+        .loading-spinner {
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .loading-spinner .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            color: var(--primary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <img src="assets/images/egypt-flag.png" alt="Egypt" width="30" height="20" class="d-inline-block align-text-top">
+            <span class="fw-bold text-success">Egyptian Brands</span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <!-- Search Form -->
+            <form class="d-flex mx-auto" style="width: 400px;" action="brands.php" method="GET">
+                <div class="input-group">
+                    <input class="form-control" type="search" name="search" placeholder="Search products or brands..." id="searchInput">
+                    <button class="btn btn-outline-success" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </form>
+            
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="brands.php">Browse Brands</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="products.php">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.php">Become a Partner</a>
+                </li>
+                <?php
+                session_start();
+                if(isset($_SESSION['user_id'])): ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user"></i> <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Account'); ?>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="profile.php">My Profile</a></li>
+                        <li><a class="dropdown-item" href="wishlist.php">My Wishlist</a></li>
+                        <li><a class="dropdown-item" href="orders.php">My Orders</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="api/logout.php">Logout</a></li>
+                    </ul>
+                </li>
+                <?php elseif(isset($_SESSION['brand_id'])): ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-store"></i> <?php echo htmlspecialchars($_SESSION['brand_name']); ?>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="dashboard.php">Dashboard</a></li>
+                        <li><a class="dropdown-item" href="brand.php?id=<?php echo $_SESSION['brand_id']; ?>">View My Store</a></li>
+                        <li><a class="dropdown-item" href="edit-brand.php">Edit Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="api/logout.php">Logout</a></li>
+                    </ul>
+                </li>
+                <?php else: ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="login.php">
+                        <i class="fas fa-user"></i> Login
+                    </a>
+                </li>
+                <?php endif; ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin-login.php">
+                        <i class="fas fa-crown"></i> Admin
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container position-relative" data-aos="fade-up">
+        <h1>Discover the Best Egyptian Brands in One Place 🇪🇬</h1>
+        <p class="lead">From traditional handicrafts to modern innovations, explore thousands of authentic Egyptian products</p>
+        <div class="mt-4">
+            <a href="products.php" class="btn btn-light btn-lg me-2">
+                <i class="fas fa-compass me-2"></i>Explore Now
+            </a>
+            <a href="register.php" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-store me-2"></i>Register Your Brand
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row" id="statsContainer">
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalBrands">0</div>
+                    <div class="stat-label">Egyptian Brands</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalProducts">0</div>
+                    <div class="stat-label">Products</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalCities">0</div>
+                    <div class="stat-label">Cities</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="container my-5">
+    <div class="section-header" data-aos="fade-up">
+        <h2>Shop by Category</h2>
+        <p>Explore our wide range of categories from Egyptian brands</p>
+    </div>
+    
+    <div class="row g-4" id="categoriesContainer">
+        <!-- Categories will be loaded dynamically -->
+        <div class="col-12 text-center">
+            <div class="loading-spinner">
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4" data-aos="fade-up">
+        <a href="products.php" class="btn btn-outline-success btn-lg">
+            View All Categories <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Featured Brands -->
+<section class="container my-5">
+    <div class="section-header" data-aos="fade-up">
+        <h2>Featured Brands</h2>
+        <p>Discover Egypt's most trusted and popular brands</p>
+    </div>
+    
+    <div class="row g-4" id="featuredBrands">
+        <!-- Brands will be loaded dynamically -->
+        <div class="col-12 text-center">
+            <div class="loading-spinner">
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4" data-aos="fade-up">
+        <a href="brands.php" class="btn btn-outline-success btn-lg">
+            View All Brands <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Trending Products -->
+<section class="container my-5">
+    <div class="section-header" data-aos="fade-up">
+        <h2>Trending Now <span class="text-warning">🔥</span></h2>
+        <p>Most popular products loved by customers this week</p>
+    </div>
+    
+    <div class="row g-4" id="trendingProducts">
+        <!-- Products will be loaded dynamically -->
+        <div class="col-12 text-center">
+            <div class="loading-spinner">
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4" data-aos="fade-up">
+        <a href="products.php" class="btn btn-outline-success btn-lg">
+            View All Products <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container">
+    <div class="cta-section" data-aos="fade-up">
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-center text-lg-start">
+                <h3>Ready to showcase your brand?</h3>
+                <p class="mb-0">Join hundreds of Egyptian brands already growing with us</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end mt-4 mt-lg-0">
+                <a href="register.php" class="btn btn-success btn-lg">
+                    <i class="fas fa-store me-2"></i>Register Your Brand
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="container">
+    <div class="newsletter-section" data-aos="fade-up">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-6">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to our newsletter and never miss new brands and offers</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                        <button class="btn" type="submit">
+                            <i class="fas fa-paper-plane me-2"></i>Subscribe
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>Egyptian Brands Platform</h5>
+                <p>Connecting you with the best Egyptian products and brands across the country.</p>
+                <div class="social-links">
+                    <a href="#" class="me-2"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="me-2"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="brands.php">Brands</a></li>
+                    <li><a href="products.php">Products</a></li>
+                    <li><a href="about.php">About Us</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5>For Brands</h5>
+                <ul class="list-unstyled">
+                    <li><a href="register.php">Become a Partner</a></li>
+                    <li><a href="login.php">Brand Login</a></li>
+                    <li><a href="dashboard.php">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5>Contact Us</h5>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-phone me-2"></i> +20 123 456 7890</li>
+                    <li><i class="fas fa-envelope me-2"></i> info@egyptianbrands.com</li>
+                    <li><i class="fas fa-map-marker-alt me-2"></i> Cairo, Egypt</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="bg-light">
+        <div class="text-center">
+            <p class="mb-0">&copy; 2024 Egyptian Brands Platform. All rights reserved. 🇪🇬</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS Animation Library -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Custom JS -->
+<script src="assets/js/main.js"></script>
+
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+    });
+
+    // Load dynamic data
+    document.addEventListener('DOMContentLoaded', function() {
+        loadStats();
+        loadCategories();
+        loadFeaturedBrands();
+        loadTrendingProducts();
+    });
+
+    // Load statistics
+    function loadStats() {
+        fetch('api/get_stats.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    animateNumber('totalBrands', 0, data.data.total_brands, 2000);
+                    animateNumber('totalProducts', 0, data.data.total_products, 2000);
+                    animateNumber('totalUsers', 0, data.data.total_users, 2000);
+                    animateNumber('totalCities', 0, data.data.total_cities, 2000);
+                }
+            })
+            .catch(error => console.error('Error loading stats:', error));
+    }
+
+    // Animate numbers
+    function animateNumber(elementId, start, end, duration) {
+        const element = document.getElementById(elementId);
+        const range = end - start;
+        const increment = range / (duration / 10);
+        let current = start;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= end) {
+                current = end;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current).toLocaleString();
+        }, 10);
+    }
+
+    // Load categories
+    function loadCategories() {
+        fetch('api/get_categories_with_counts.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const container = document.getElementById('categoriesContainer');
+                    container.innerHTML = '';
+                    
+                    if (data.data.length === 0) {
+                        container.innerHTML = '<div class="col-12 text-center"><p class="text-muted">No categories found</p></div>';
+                        return;
+                    }
+                    
+                    data.data.forEach((cat, index) => {
+                        container.innerHTML += `
+                            <div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="${index * 50}">
+                                <a href="products.php?category=${encodeURIComponent(cat.category)}" class="text-decoration-none">
+                                    <div class="category-card">
+                                        <div class="card-body text-center">
+                                            <i class="fas ${getCategoryIcon(cat.category)}"></i>
+                                            <h5 class="card-title">${cat.category}</h5>
+                                            <p class="card-text">${cat.count} products</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        `;
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error loading categories:', error);
+                document.getElementById('categoriesContainer').innerHTML = '<div class="col-12 text-center"><p class="text-danger">Failed to load categories</p></div>';
+            });
+    }
+
+    // Load featured brands (only approved brands)
+    function loadFeaturedBrands() {
+        fetch('api/get_featured_brands.php?limit=4')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const container = document.getElementById('featuredBrands');
+                    container.innerHTML = '';
+                    
+                    if (data.data.length === 0) {
+                        container.innerHTML = '<div class="col-12 text-center"><p class="text-muted">No featured brands yet</p></div>';
+                        return;
+                    }
+                    
+                    data.data.forEach((brand, index) => {
+                        const rating = Math.round(brand.rating || 0);
+                        const stars = Array(5).fill().map((_, i) => 
+                            `<i class="fas fa-star ${i < rating ? 'text-warning' : 'text-muted'}"></i>`
+                        ).join('');
+                        
+                        container.innerHTML += `
+                            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="${index * 100}">
+                                <div class="brand-card">
+                                    ${brand.is_featured ? '<span class="featured-badge"><i class="fas fa-star me-1"></i>Featured</span>' : ''}
+                                    ${brand.is_verified ? '<span class="verified-badge"><i class="fas fa-check-circle me-1"></i>Verified</span>' : ''}
+                                    <img src="${brand.logo || 'assets/images/brand-placeholder.jpg'}" class="brand-logo" alt="${brand.name}">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">${brand.name}</h5>
+                                        <p class="card-text small"><i class="fas fa-map-marker-alt text-success me-1"></i>${brand.location}</p>
+                                        <div class="rating-stars mb-2">
+                                            ${stars}
+                                            <span class="text-muted ms-1">(${brand.reviews_count || 0})</span>
+                                        </div>
+                                        <div class="d-flex justify-content-center gap-2 mb-3">
+                                            <span class="badge bg-light text-dark"><i class="fas fa-box me-1"></i>${brand.products_count || 0}</span>
+                                            <span class="badge bg-light text-dark"><i class="fas fa-heart me-1"></i>${brand.followers_count || 0}</span>
+                                        </div>
+                                        <a href="brand.php?id=${brand.id}" class="btn btn-outline-success btn-sm w-100">
+                                            View Details <i class="fas fa-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error loading featured brands:', error);
+                document.getElementById('featuredBrands').innerHTML = '<div class="col-12 text-center"><p class="text-danger">Failed to load featured brands</p></div>';
+            });
+    }
+
+    // Load trending products (only approved products)
+    function loadTrendingProducts() {
+        fetch('api/get_trending_products.php?limit=4')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const container = document.getElementById('trendingProducts');
+                    container.innerHTML = '';
+                    
+                    if (data.data.length === 0) {
+                        container.innerHTML = '<div class="col-12 text-center"><p class="text-muted">No trending products yet</p></div>';
+                        return;
+                    }
+                    
+                    data.data.forEach((product, index) => {
+                        const isHot = (product.views + (product.clicks * 2)) > 1000;
+                        const rating = Math.round(product.rating || 0);
+                        const stars = Array(5).fill().map((_, i) => 
+                            `<i class="fas fa-star ${i < rating ? 'text-warning' : 'text-muted'}"></i>`
+                        ).join('');
+                        
+                        container.innerHTML += `
+                            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="${index * 100}">
+                                <div class="product-card">
+                                    <div class="position-relative overflow-hidden">
+                                        <img src="${product.image || 'assets/images/product-placeholder.jpg'}" class="product-image w-100" alt="${product.name}">
+                                        <span class="badge-made-in-egypt"><i class="fas fa-flag me-1"></i>Made in Egypt</span>
+                                        ${isHot ? '<span class="badge-hot"><i class="fas fa-fire me-1"></i>HOT</span>' : ''}
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">${product.name}</h5>
+                                        <p class="card-text small">by ${product.brand_name}</p>
+                                        <div class="rating-stars mb-2">
+                                            ${stars}
+                                            <span class="text-muted ms-1">(${product.reviews_count || 0})</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="price">EGP ${Number(product.price).toLocaleString()}</span>
+                                            <span class="view-count"><i class="far fa-eye"></i> ${Number(product.views).toLocaleString()}</span>
+                                        </div>
+                                        <a href="product.php?id=${product.id}" class="btn btn-success w-100">
+                                            View Product <i class="fas fa-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error loading trending products:', error);
+                document.getElementById('trendingProducts').innerHTML = '<div class="col-12 text-center"><p class="text-danger">Failed to load trending products</p></div>';
+            });
+    }
+
+    // Get category icon
+    function getCategoryIcon(category) {
+        const icons = {
+            'Fashion': 'fa-tshirt',
+            'Furniture': 'fa-couch',
+            'Electronics': 'fa-mobile-alt',
+            'Handmade': 'fa-hands',
+            'Food': 'fa-utensils',
+            'Accessories': 'fa-gem',
+            'Beauty': 'fa-spa',
+            'Home': 'fa-home',
+            'Sports': 'fa-futbol',
+            'Books': 'fa-book'
+        };
+        return icons[category] || 'fa-tag';
+    }
+
+    // Newsletter form submission
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.querySelector('input[type="email"]').value;
+        
+        fetch('api/subscribe_newsletter.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'email=' + encodeURIComponent(email)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Thank you for subscribing!');
+                this.reset();
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Failed to subscribe. Please try again.');
+        });
+    });
+</script>
+</body>
+</html>
